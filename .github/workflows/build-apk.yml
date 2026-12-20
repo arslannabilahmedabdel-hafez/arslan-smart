@@ -16,6 +16,14 @@ jobs:
         with:
           channel: stable
       - run: flutter pub get
+      - name: Prepare Gradle 8.3 wrapper cache
+        run: |
+          mkdir -p /tmp/gradle-cache
+          curl -fL --retry 5 --retry-delay 5 \
+            -o /tmp/gradle-8.3-bin.zip \
+            https://services.gradle.org/distributions/gradle-8.3-bin.zip
+          mkdir -p ~/.gradle/wrapper/dists/gradle-8.3-bin
+          unzip -q /tmp/gradle-8.3-bin.zip -d ~/.gradle/wrapper/dists/gradle-8.3-bin
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
